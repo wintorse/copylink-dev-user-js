@@ -1,6 +1,6 @@
 {
   "name": "copylink-dev-user-js",
-  "version": "1.14.1",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,21 +15,21 @@
     "fmt:check": "oxfmt --check"
   },
   "devDependencies": {
-    "@playwright/test": "^1.64.1",
-    "@types/node": "^26.6.6",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "@types/tampermonkey": "^5.5.0",
-    "oxfmt": "^0.74.0",
-    "oxlint": "^1.90.0",
-    "oxlint-tsgolint": "^7.0.2005",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2",
-    "vite": "^8.3.5",
+    "vite": "^8.4.4",
     "vite-plugin-monkey": "^8.1.1"
   },
   "devEngines": {
     "runtime": {
       "name": "node",
-      "version": "26.12.1"
+      "version": "26.15.0"
     }
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.30.1"
 }

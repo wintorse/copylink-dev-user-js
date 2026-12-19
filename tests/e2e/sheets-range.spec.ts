@@ -31,7 +31,7 @@ test("Sheets range shortcut uses each saved format", async ({
   for (const { format, text, html, emoji } of [
     {
       format: "htmlWithEmoji",
-      text: `[${title}](${rangeUrl})`,
+      text: `:google_sheets: [${title}](${rangeUrl}) `,
       html: true,
       emoji: true,
     },

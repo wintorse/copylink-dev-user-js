@@ -40,7 +40,7 @@ test("copy-link copies a valid HTML anchor with the original title", async ({
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+l`,
-    fixtureTitle,
+    `[${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -64,7 +64,7 @@ test("copy-link-for-slack copies Markdown text and HTML", async ({
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+Shift+l`,
-    `[${fixtureMarkdownTitle}](${page.url()})`,
+    `[${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -94,7 +94,7 @@ test("copying with an emoji does not depend on the Sheets format", async ({
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+Shift+l`,
-    `[${fixtureMarkdownTitle}](${page.url()})`,
+    `:test_link: [${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -188,7 +188,7 @@ test("saved shortcuts, format, and custom emoji survive a reload", async ({
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+Shift+l`,
-    `[${fixtureMarkdownTitle}](${page.url()})`,
+    `:test_link: [${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -395,7 +395,7 @@ test("a cross-origin iframe inside nested shadow roots uses top-page shortcuts",
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+l`,
-    fixtureTitle,
+    `[${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
     editor,
   );
@@ -470,7 +470,7 @@ test("clipboard fallback copies the link and preserves the page selection", asyn
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+l`,
-    fixtureTitle,
+    `[${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -526,13 +526,13 @@ test("Alt-modified shortcuts save base keys and work after reload", async ({
       command: "copy-link",
       event: { key: "¬", code: "KeyL", altKey: true, shiftKey: false },
       value: "Alt + L",
-      text: fixtureTitle,
+      text: `[${fixtureMarkdownTitle}](${page.url()}) `,
     },
     {
       command: "copy-link-for-slack",
       event: { key: "Ò", code: "KeyL", altKey: true, shiftKey: true },
       value: "Alt + Shift + L",
-      text: `[${fixtureMarkdownTitle}](${page.url()})`,
+      text: `[${fixtureMarkdownTitle}](${page.url()}) `,
     },
   ];
 

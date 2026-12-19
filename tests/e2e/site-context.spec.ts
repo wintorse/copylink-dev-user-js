@@ -102,7 +102,7 @@ for (const fixture of [
     const payload = await copyWithShortcut(
       page,
       `${shortcutModifier}+Shift+l`,
-      `[${fixture.expectedTitle}](${page.url()})`,
+      `${fixture.emoji ? `${fixture.emoji} ` : ""}[${fixture.expectedTitle}](${page.url()}) `,
       "リンクをクリップボードにコピーしました",
     );
 

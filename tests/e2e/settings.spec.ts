@@ -93,7 +93,7 @@ test("blank PR status emojis inherit the common emoji after saving and reloading
     const payload = await copyWithShortcut(
       page,
       `${shortcutModifier}+Shift+l`,
-      `[#1 PR title](${url})`,
+      `${emoji} [#1 PR title](${url}) `,
       "リンクをクリップボードにコピーしました",
     );
     expect(payload["text/html"]).toContain(emoji);
