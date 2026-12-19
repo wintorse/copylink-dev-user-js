@@ -134,7 +134,7 @@ test("import saves normalized settings and immediately uses them when copying", 
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+Shift+l`,
-    `[${fixtureMarkdownTitle}](${page.url()})`,
+    `:custom_import: [${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -173,7 +173,7 @@ test("an already open tab uses settings imported in another tab", async ({
   const oldPayload = await copyWithShortcut(
     otherPage,
     `${shortcutModifier}+Shift+l`,
-    markdown,
+    `:old: ${markdown} `,
     "リンクをクリップボードにコピーしました",
   );
   expect(oldPayload["text/html"]).toContain(":old:");
@@ -203,7 +203,7 @@ test("an already open tab uses settings imported in another tab", async ({
   const payload = await copyWithShortcut(
     otherPage,
     `${shortcutModifier}+Shift+l`,
-    markdown,
+    `:imported: ${markdown} `,
     "リンクをクリップボードにコピーしました",
   );
 
@@ -240,7 +240,7 @@ test("imported Draft PR emoji is used in the current and an already open PR tab"
   const oldPayload = await copyWithShortcut(
     otherPage,
     `${shortcutModifier}+Shift+l`,
-    markdown,
+    `:open_pull_request: ${markdown} `,
     "リンクをクリップボードにコピーしました",
   );
   expect(oldPayload["text/html"]).not.toContain(":draft_pull_request:");
@@ -286,7 +286,7 @@ test("imported Draft PR emoji is used in the current and an already open PR tab"
     const payload = await copyWithShortcut(
       target,
       `${shortcutModifier}+Shift+l`,
-      markdown,
+      `:draft_pull_request: ${markdown} `,
       "リンクをクリップボードにコピーしました",
     );
 
@@ -329,7 +329,7 @@ test("the main Save button imports pasted JSON and saves other form edits", asyn
   const payload = await copyWithShortcut(
     page,
     `${shortcutModifier}+Shift+l`,
-    `[${fixtureMarkdownTitle}](${page.url()})`,
+    `:imported: [${fixtureMarkdownTitle}](${page.url()}) `,
     "リンクをクリップボードにコピーしました",
   );
   expect(payload["text/html"]).toContain(":imported:");
@@ -613,7 +613,7 @@ for (const action of [
       const payload = await copyWithShortcut(
         page,
         `${shortcutModifier}+Shift+l`,
-        `[${fixtureMarkdownTitle}](${page.url()})`,
+        `${hasSavedEmojis ? ":saved_link: " : ""}[${fixtureMarkdownTitle}](${page.url()}) `,
         "リンクをクリップボードにコピーしました",
         page.locator("#editor"),
       );
